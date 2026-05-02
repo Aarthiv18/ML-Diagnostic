@@ -1,0 +1,1176 @@
+<div id="ml-framing-diagnostic">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap');
+
+    #ml-framing-diagnostic {
+      font-family: Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 8% 8%, rgba(190, 143, 40, 0.13), transparent 25%),
+        radial-gradient(circle at 88% 12%, rgba(17, 17, 17, 0.045), transparent 24%),
+        linear-gradient(180deg, #fbfaf7 0%, #f6f1e8 46%, #f1ece3 100%);
+      color: #111;
+      padding: 58px 20px;
+      box-sizing: border-box;
+    }
+
+    #ml-framing-diagnostic * {
+      box-sizing: border-box;
+    }
+
+    .mfd-wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    .mfd-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+
+    .mfd-hero-main {
+      border-radius: 28px;
+      padding: 34px 36px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.78), rgba(255,255,255,0.58));
+      border: 1px solid rgba(17, 17, 17, 0.07);
+      box-shadow: 0 24px 70px rgba(22, 18, 10, 0.07);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .mfd-hero-side {
+      border-radius: 28px;
+      padding: 26px;
+      background:
+        radial-gradient(circle at 92% 12%, rgba(201, 154, 46, 0.17), transparent 30%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 252, 246, 0.92));
+      border: 1px solid rgba(189, 140, 37, 0.23);
+      box-shadow: 0 24px 70px rgba(22, 18, 10, 0.08);
+    }
+
+    .mfd-kicker {
+      font-family: Oswald, Inter, Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9b741d;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .mfd-title {
+      font-family: Oswald, Inter, Arial, sans-serif;
+      margin: 0;
+      font-size: clamp(32px, 3.4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+      text-transform: none;
+      max-width: 780px;
+      color: #111;
+    }
+
+    .mfd-subcopy {
+      margin: 18px 0 0;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: #4d535d;
+      max-width: 830px;
+    }
+
+    .mfd-summary-chip {
+      display: inline-flex;
+      width: fit-content;
+      border-radius: 999px;
+      padding: 9px 13px;
+      background: rgba(17, 17, 17, 0.94);
+      color: #e2bd5d;
+      font-family: Oswald, Inter, Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .mfd-hero-points {
+      display: grid;
+      gap: 12px;
+    }
+
+    .mfd-hero-points div {
+      border-radius: 18px;
+      padding: 16px 17px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(17, 17, 17, 0.07);
+    }
+
+    .mfd-hero-points strong {
+      display: block;
+      font-family: Oswald, Inter, Arial, sans-serif;
+      font-size: 16px;
+      color: #111;
+      margin-bottom: 5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .mfd-hero-points span {
+      display: block;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #65707d;
+    }
+
+    .mfd-shell {
+      border-radius: 30px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(189, 140, 37, 0.23);
+      box-shadow: 0 34px 90px rgba(30, 24, 10, 0.11);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .mfd-topbar {
+      background: linear-gradient(135deg, #111 0%, #191919 100%);
+      color: #fff;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .mfd-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mfd-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #c99a2e;
+      box-shadow: 0 0 0 6px rgba(201, 154, 46, 0.18);
+    }
+
+    .mfd-top-title {
+      font-family: Oswald, Inter, Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #e3bd59;
+      font-weight: 500;
+    }
+
+    .mfd-top-note {
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.70);
+    }
+
+    .mfd-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(370px, 0.92fr);
+      min-height: auto;
+    }
+
+    .mfd-left {
+      padding: 26px;
+      border-right: 1px solid rgba(17, 17, 17, 0.08);
+    }
+
+    .mfd-right {
+      padding: 26px;
+      background:
+        radial-gradient(circle at 90% 8%, rgba(201, 154, 46, 0.16), transparent 28%),
+        linear-gradient(180deg, #fffdf8, #f8f4ea);
+    }
+
+    .mfd-section-label {
+      font-family: Oswald, Inter, Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9b741d;
+      font-weight: 500;
+      margin-bottom: 13px;
+    }
+
+    .mfd-intent-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .mfd-intent {
+      border: 1px solid rgba(17, 17, 17, 0.075);
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 17px;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      min-height: 104px;
+      box-shadow: 0 10px 24px rgba(17, 17, 17, 0.025);
+    }
+
+    .mfd-intent:hover {
+      border-color: rgba(189, 140, 37, 0.38);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(17, 17, 17, 0.07);
+    }
+
+    .mfd-intent.active {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(201, 154, 46, 0.18), transparent 34%),
+        linear-gradient(135deg, #151515 0%, #0f0f0f 100%);
+      border-color: #111;
+      color: #fff;
+      box-shadow: 0 20px 42px rgba(17, 17, 17, 0.16);
+    }
+
+    .mfd-intent-name {
+      font-family: Oswald, Inter, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.18;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      margin-bottom: 7px;
+    }
+
+    .mfd-intent-desc {
+      font-size: 12.2px;
+      line-height: 1.46;
+      color: #66707d;
+    }
+
+    .mfd-intent.active .mfd-intent-desc {
+      color: #cfcfcf;
+    }
+
+    .mfd-evidence-panel {
+      border-top: 1px solid rgba(17, 17, 17, 0.08);
+      padding-top: 22px;
+    }
+
+    .mfd-evidence-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-end;
+      margin-bottom: 8px;
+    }
+
+    .mfd-evidence-title {
+      font-family: Oswald, Inter, Arial, sans-serif;
+      margin: 0;
+      font-size: 25px;
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+      font-weight: 600;
+      color: #111;
+    }
+
+    .mfd-evidence-type {
+      font-family: Oswald, Inter, Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #bd8c25;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .mfd-evidence-copy {
+      margin: 0 0 22px;
+      color: #5d6673;
+      font-size: 13.8px;
+      line-height: 1.65;
+      max-width: 760px;
+    }
+
+    .mfd-dimension {
+      display: grid;
+      grid-template-columns: 180px 1fr 54px;
+      gap: 16px;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+    }
+
+    .mfd-dim-name {
+      font-family: Oswald, Inter, Arial, sans-serif;
+      margin: 0 0 5px;
+      font-size: 15px;
+      line-height: 1.2;
+      font-weight: 500;
+      color: #111;
+      letter-spacing: 0.01em;
+    }
+
+    .mfd-dim-context {
+      margin: 0;
+      color: #727a85;
+      font-size: 12.2px;
+      line-height: 1.45;
+    }
+
+    .mfd-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #111 0%, #c99a2e 50%, #eadfca 50%, #eadfca 100%);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .mfd-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: #111;
+      border: 4px solid #d6a63e;
+      box-shadow: 0 10px 22px rgba(17, 17, 17, 0.20);
+      cursor: pointer;
+    }
+
+    .mfd-range::-moz-range-thumb {
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: #111;
+      border: 4px solid #d6a63e;
+      box-shadow: 0 10px 22px rgba(17, 17, 17, 0.20);
+      cursor: pointer;
+    }
+
+    .mfd-scale-labels {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .mfd-scale-labels span {
+      font-size: 10.8px;
+      color: #737b86;
+      line-height: 1.22;
+    }
+
+    .mfd-scale-labels span:nth-child(4) {
+      text-align: right;
+    }
+
+    .mfd-value {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #111;
+      color: #d8ae45;
+      font-family: Oswald, Inter, Arial, sans-serif;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      box-shadow: 0 14px 28px rgba(17, 17, 17, 0.12);
+    }
+
+    .mfd-result-card {
+      border-radius: 24px;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(189, 140, 37, 0.24);
+      box-shadow: 0 22px 60px rgba(17, 17, 17, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .mfd-result-kicker {
+      font-family: Oswald, Inter, Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9b741d;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .mfd-result-title {
+      font-family: Oswald, Inter, Arial, sans-serif;
+      margin: 0;
+      font-size: 31px;
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      font-weight: 600;
+      color: #111;
+    }
+
+    .mfd-result-text {
+      margin: 14px 0 0;
+      color: #555e6b;
+      font-size: 14.2px;
+      line-height: 1.68;
+    }
+
+    .mfd-score-zone {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 16px;
+      align-items: center;
+      margin: 22px 0;
+    }
+
+    .mfd-score-ring {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: conic-gradient(#c99a2e 0deg, #ede4d3 0deg);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .mfd-score-ring::after {
+      content: "";
+      position: absolute;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: #111;
+    }
+
+    .mfd-score {
+      position: relative;
+      z-index: 1;
+      color: #d8ae45;
+      font-family: Oswald, Inter, Arial, sans-serif;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .mfd-score-note {
+      font-size: 13.3px;
+      color: #5d6673;
+      line-height: 1.65;
+    }
+
+    .mfd-mini-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .mfd-mini {
+      background: rgba(17, 17, 17, 0.035);
+      border: 1px solid rgba(17, 17, 17, 0.06);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .mfd-mini-value {
+      font-family: Oswald, Inter, Arial, sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #111;
+      margin-bottom: 5px;
+      line-height: 1;
+    }
+
+    .mfd-mini-label {
+      font-family: Oswald, Inter, Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: #9b741d;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .mfd-path {
+      border-top: 1px solid rgba(17, 17, 17, 0.08);
+      padding-top: 20px;
+      margin-top: 20px;
+    }
+
+    .mfd-path-title {
+      font-family: Oswald, Inter, Arial, sans-serif;
+      margin: 0 0 10px;
+      font-size: 12px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #111;
+      font-weight: 500;
+    }
+
+    .mfd-path-copy {
+      margin: 0;
+      color: #555e6b;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .mfd-output-list {
+      margin-top: 18px;
+      display: grid;
+      gap: 9px;
+    }
+
+    .mfd-output-row {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 10px 11px;
+      background: rgba(17, 17, 17, 0.035);
+      border: 1px solid rgba(17, 17, 17, 0.06);
+      border-radius: 13px;
+    }
+
+    .mfd-output-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #111;
+      color: #d8ae45;
+      display: grid;
+      place-items: center;
+      font-family: Oswald, Inter, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .mfd-output-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #4f5661;
+      font-weight: 600;
+    }
+
+    .mfd-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .mfd-btn {
+      font-family: Oswald, Inter, Arial, sans-serif;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-size: 11px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mfd-btn-dark {
+      background: #111;
+      color: #fff;
+    }
+
+    .mfd-btn-light {
+      background: transparent;
+      color: #111;
+      border: 1px solid rgba(17, 17, 17, 0.18);
+    }
+
+    .mfd-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 26px rgba(17, 17, 17, 0.12);
+    }
+
+    .mfd-note {
+      margin-top: 18px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #777f89;
+    }
+
+    @media (max-width: 1020px) {
+      .mfd-hero,
+      .mfd-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mfd-left {
+        border-right: 0;
+        border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+      }
+
+      .mfd-dimension {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .mfd-value {
+        width: 100%;
+        height: 42px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      #ml-framing-diagnostic {
+        padding: 42px 14px;
+      }
+
+      .mfd-hero-main,
+      .mfd-hero-side,
+      .mfd-left,
+      .mfd-right {
+        padding: 20px;
+      }
+
+      .mfd-topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .mfd-title {
+        font-size: 31px;
+        line-height: 1.12;
+      }
+
+      .mfd-intent-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mfd-score-zone,
+      .mfd-mini-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .mfd-score-ring {
+        width: 108px;
+        height: 108px;
+      }
+    }
+  </style>
+
+  <div class="mfd-wrap">
+    <div class="mfd-hero">
+      <div class="mfd-hero-main">
+        <div class="mfd-kicker">Machine Learning Fit Diagnostic</div>
+        <h2 class="mfd-title">Assess whether your business problem is a strong fit for machine learning</h2>
+        <p class="mfd-subcopy">
+          Machine learning is not one path. Prediction, ranking, segmentation, anomaly detection,
+          forecasting, recommendation, document intelligence, and optimization each require different evidence.
+          This diagnostic frames the problem before model selection. A practical diagnostic to determine whether a business problem is a fit for machine learning, what type of ML problem it is, and what evidence is needed before choosing a model.
+        </p>
+      </div>
+
+      <div class="mfd-hero-side">
+        <div class="mfd-summary-chip">Problem → ML Type → Evidence → Delivery Path</div>
+        <div class="mfd-hero-points">
+          <div>
+            <strong>Assess fit</strong>
+            <span>Determine whether ML is the right path or whether analytics, rules, workflow redesign, or data foundation work is more appropriate.</span>
+          </div>
+          <div>
+            <strong>Identify ML type</strong>
+            <span>Prediction, ranking, segmentation, anomaly detection, forecasting, recommendation, document intelligence, or optimization.</span>
+          </div>
+          <div>
+            <strong>Check evidence</strong>
+            <span>Review the signal, baseline, error control, and adoption pathway before selecting a model.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mfd-shell">
+      <div class="mfd-topbar">
+        <div class="mfd-topbar-left">
+          <div class="mfd-dot"></div>
+          <div class="mfd-top-title">Machine Learning Suitability Check</div>
+        </div>
+        <div class="mfd-top-note">Problem type → evidence required → delivery path</div>
+      </div>
+
+      <div class="mfd-grid">
+        <div class="mfd-left">
+          <div class="mfd-section-label">Step 1 · Classify the ML intent</div>
+
+          <div class="mfd-intent-grid" id="mfdIntentGrid">
+            <div class="mfd-intent active" data-type="prediction">
+              <div class="mfd-intent-name">Predict / Classify</div>
+              <div class="mfd-intent-desc">Estimate a known outcome such as risk, fraud, eligibility, churn, escalation, or compliance.</div>
+            </div>
+
+            <div class="mfd-intent" data-type="ranking">
+              <div class="mfd-intent-name">Rank / Prioritize</div>
+              <div class="mfd-intent-desc">Order cases, files, claims, leads, or records by risk, value, urgency, or likelihood.</div>
+            </div>
+
+            <div class="mfd-intent" data-type="segmentation">
+              <div class="mfd-intent-name">Segment / Cluster</div>
+              <div class="mfd-intent-desc">Find natural groups or behavioural patterns without needing a labelled target outcome.</div>
+            </div>
+
+            <div class="mfd-intent" data-type="anomaly">
+              <div class="mfd-intent-name">Detect Anomalies</div>
+              <div class="mfd-intent-desc">Identify unusual records, transactions, providers, activity patterns, or operational exceptions.</div>
+            </div>
+
+            <div class="mfd-intent" data-type="forecasting">
+              <div class="mfd-intent-name">Forecast</div>
+              <div class="mfd-intent-desc">Estimate future demand, cost, caseload, workload, revenue, inventory, or volume.</div>
+            </div>
+
+            <div class="mfd-intent" data-type="recommendation">
+              <div class="mfd-intent-name">Recommend / Next Best Action</div>
+              <div class="mfd-intent-desc">Suggest an action, product, service, intervention, routing, or next step.</div>
+            </div>
+
+            <div class="mfd-intent" data-type="document">
+              <div class="mfd-intent-name">Document / Text / Image Intelligence</div>
+              <div class="mfd-intent-desc">Extract, classify, compare, summarize, validate, or structure unstructured content.</div>
+            </div>
+
+            <div class="mfd-intent" data-type="optimization">
+              <div class="mfd-intent-name">Optimize Decisions</div>
+              <div class="mfd-intent-desc">Improve allocation, scheduling, routing, policy, pricing, workload, or trade-off decisions.</div>
+            </div>
+          </div>
+
+          <div class="mfd-evidence-panel">
+            <div class="mfd-section-label">Step 2 · Test the evidence for this ML type</div>
+
+            <div class="mfd-evidence-head">
+              <h3 class="mfd-evidence-title" id="mfdEvidenceTitle">Prediction / Classification Fit</h3>
+              <div class="mfd-evidence-type" id="mfdEvidenceType">Supervised ML</div>
+            </div>
+
+            <p class="mfd-evidence-copy" id="mfdEvidenceCopy">
+              Use this when the business needs to estimate a known outcome and there is historical evidence that can teach the model what good, bad, risky, eligible, or high-priority looks like.
+            </p>
+
+            <div id="mfdDimensions"></div>
+          </div>
+        </div>
+
+        <div class="mfd-right">
+          <div class="mfd-result-card">
+            <div class="mfd-result-kicker">Diagnostic Output</div>
+            <h3 class="mfd-result-title" id="mfdClassificationTitle">ML Discovery Candidate</h3>
+            <p class="mfd-result-text" id="mfdClassificationText">
+              This opportunity has potential, but it needs sharper framing before model development.
+            </p>
+
+            <div class="mfd-score-zone">
+              <div class="mfd-score-ring" id="mfdScoreRing">
+                <div class="mfd-score"><span id="mfdScoreNumber">50</span></div>
+              </div>
+              <div class="mfd-score-note" id="mfdScoreNote">
+                The diagnostic assesses whether the selected ML pattern has enough evidence, signal, business value, error control, and adoption pathway.
+              </div>
+            </div>
+
+            <div class="mfd-mini-metrics">
+              <div class="mfd-mini">
+                <div class="mfd-mini-value" id="mfdModelFamily">XGBoost</div>
+                <div class="mfd-mini-label">Likely model family</div>
+              </div>
+              <div class="mfd-mini">
+                <div class="mfd-mini-value" id="mfdWeakest">Evidence</div>
+                <div class="mfd-mini-label">Constraint to resolve</div>
+              </div>
+              <div class="mfd-mini">
+                <div class="mfd-mini-value" id="mfdNextStep">Discovery</div>
+                <div class="mfd-mini-label">Likely next step</div>
+              </div>
+            </div>
+
+            <div class="mfd-path">
+              <p class="mfd-path-title">Recommended Delivery Path</p>
+              <p class="mfd-path-copy" id="mfdPathCopy">
+                Run a short ML discovery sprint. Clarify the target, inspect data quality, test signal strength, establish a baseline, and define how the output will be used.
+              </p>
+            </div>
+
+            <div class="mfd-output-list" id="mfdOutputList"></div>
+
+            <div class="mfd-buttons">
+              <button class="mfd-btn mfd-btn-dark" onclick="mfdSetExample('strong')">Show Strong Case</button>
+              <button class="mfd-btn mfd-btn-light" onclick="mfdSetExample('weak')">Show Weak Case</button>
+              <button class="mfd-btn mfd-btn-light" onclick="mfdReset()">Reset</button>
+            </div>
+          </div>
+
+          <div class="mfd-note">
+            This tool is intentionally problem-first. The goal is not to force ML into every use case. The goal is to identify where machine learning can create a real, explainable, usable decision advantage.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const configs = {
+        prediction: {
+          title: "Prediction / Classification Fit",
+          typeLabel: "Supervised ML",
+          copy: "Use this when the business needs to estimate a known outcome and there is historical evidence that can teach the model what good, bad, risky, eligible, or high-priority looks like.",
+          model: "XGBoost",
+          dimensions: [
+            { key: "target", name: "Target Definition", context: "Can the outcome be defined clearly enough for model training?", labels: ["Unclear", "Proxy only", "Defined", "Measurable"] },
+            { key: "history", name: "Historical Examples", context: "Do we have enough past records with outcomes or reliable proxy labels?", labels: ["Sparse", "Limited", "Usable", "Strong"] },
+            { key: "signal", name: "Predictive Signal", context: "Do available features contain patterns likely to separate outcomes?", labels: ["Unknown", "Weak", "Promising", "Strong"] },
+            { key: "baseline", name: "Baseline Advantage", context: "Can ML plausibly beat rules, thresholds, manual review, or reporting?", labels: ["No", "Unclear", "Likely", "Strong"] },
+            { key: "error", name: "Error Control", context: "Can false positives, false negatives, thresholds, and review paths be managed?", labels: ["High risk", "Needs design", "Manageable", "Controlled"] },
+            { key: "adoption", name: "Decision Use", context: "Can the prediction be explained and used in a real workflow?", labels: ["No path", "Needs design", "Usable", "Embedded"] }
+          ],
+          outputs: [
+            "Define target variable, proxy-label logic, and decision threshold.",
+            "Compare baseline rules with supervised models such as logistic regression, random forest, or XGBoost.",
+            "Package outputs as prediction score, confidence band, reason codes, and review queue."
+          ]
+        },
+
+        ranking: {
+          title: "Ranking / Prioritization Fit",
+          typeLabel: "Supervised or Semi-Supervised Ranking",
+          copy: "Use this when the business does not only need a yes/no prediction, but an ordered list of cases, files, claims, clients, or records for review and action.",
+          model: "Ranking",
+          dimensions: [
+            { key: "priority", name: "Priority Logic", context: "Can the business define what makes one case more important than another?", labels: ["Unclear", "SME only", "Defined", "Measurable"] },
+            { key: "volume", name: "Review Volume", context: "Is there enough volume for prioritization to matter operationally?", labels: ["Low", "Moderate", "High", "At scale"] },
+            { key: "signals", name: "Risk / Value Signals", context: "Are there features that indicate urgency, risk, value, complexity, or likelihood?", labels: ["Unknown", "Weak", "Promising", "Strong"] },
+            { key: "capacity", name: "Capacity Constraint", context: "Is there limited human capacity, making prioritization valuable?", labels: ["No", "Some", "Clear", "Severe"] },
+            { key: "explain", name: "Reason Codes", context: "Can the ranked output explain why items are high priority?", labels: ["No", "Weak", "Usable", "Clear"] },
+            { key: "feedback", name: "Feedback Loop", context: "Can review outcomes be captured to improve ranking over time?", labels: ["None", "Manual", "Partial", "Systematic"] }
+          ],
+          outputs: [
+            "Create a prioritization framework before selecting the model.",
+            "Use supervised scoring, weak labels, semi-supervised signals, or anomaly-enhanced ranking.",
+            "Deliver ranked records with score, reason codes, confidence, and action category."
+          ]
+        },
+
+        segmentation: {
+          title: "Segmentation / Clustering Fit",
+          typeLabel: "Unsupervised ML",
+          copy: "Use this when the goal is to discover natural groups, behavioural patterns, service profiles, client types, or operational segments without requiring labelled outcomes.",
+          model: "Clustering",
+          dimensions: [
+            { key: "features", name: "Feature Richness", context: "Do records have enough meaningful attributes to form useful groups?", labels: ["Thin", "Basic", "Rich", "Very rich"] },
+            { key: "variation", name: "Population Variation", context: "Is there enough difference across records to discover segments?", labels: ["Low", "Some", "Clear", "Strong"] },
+            { key: "scale", name: "Record Volume", context: "Is there enough data to detect stable grouping patterns?", labels: ["Small", "Moderate", "Good", "Large"] },
+            { key: "interpret", name: "Segment Interpretability", context: "Can clusters be described in language business users understand?", labels: ["Hard", "Limited", "Usable", "Clear"] },
+            { key: "action", name: "Actionability", context: "Will segments influence policy, service design, targeting, triage, or operations?", labels: ["No", "Possible", "Likely", "Direct"] },
+            { key: "validation", name: "Validation Path", context: "Can SMEs or downstream behaviour validate whether segments are meaningful?", labels: ["None", "Weak", "Usable", "Strong"] }
+          ],
+          outputs: [
+            "Build feature profiles and test clustering methods such as K-Means, hierarchical clustering, DBSCAN, or embeddings.",
+            "Validate cluster stability and interpretability before presenting results.",
+            "Translate clusters into business-readable segments and action pathways."
+          ]
+        },
+
+        anomaly: {
+          title: "Anomaly Detection Fit",
+          typeLabel: "Unsupervised / Semi-Supervised ML",
+          copy: "Use this when the goal is to identify unusual behaviour, outlier records, abnormal transactions, rare patterns, or exceptions that deserve review.",
+          model: "Isolation",
+          dimensions: [
+            { key: "normal", name: "Normal Behaviour History", context: "Do we have enough data describing typical behaviour?", labels: ["Sparse", "Limited", "Usable", "Strong"] },
+            { key: "outlier", name: "Outlier Value", context: "Would identifying unusual records create operational, financial, compliance, or risk value?", labels: ["Low", "Some", "High", "Critical"] },
+            { key: "noise", name: "Noise Control", context: "Can we distinguish meaningful anomalies from data quality issues?", labels: ["Poor", "Weak", "Manageable", "Controlled"] },
+            { key: "review", name: "Review Capacity", context: "Can users review and triage flagged anomalies?", labels: ["None", "Limited", "Usable", "Clear"] },
+            { key: "falsepositive", name: "False Positive Tolerance", context: "Can the business tolerate investigation noise?", labels: ["Low", "Limited", "Moderate", "High"] },
+            { key: "explain", name: "Anomaly Explanation", context: "Can we explain why something is unusual?", labels: ["No", "Weak", "Usable", "Clear"] }
+          ],
+          outputs: [
+            "Profile normal behaviour and define what type of anomaly matters.",
+            "Test statistical outlier methods, Isolation Forest, One-Class SVM, or autoencoder approaches.",
+            "Deliver anomaly score, peer comparison, reason fields, and human-review workflow."
+          ]
+        },
+
+        forecasting: {
+          title: "Forecasting Fit",
+          typeLabel: "Time-Series / Predictive ML",
+          copy: "Use this when the business needs to estimate future demand, caseload, cost, workload, inventory, revenue, utilization, or capacity pressure.",
+          model: "Forecast",
+          dimensions: [
+            { key: "history", name: "Time History", context: "Is there enough historical data at the right time grain?", labels: ["Sparse", "Short", "Usable", "Strong"] },
+            { key: "seasonality", name: "Seasonality / Trend", context: "Are there patterns over time such as seasonality, growth, cycles, or shocks?", labels: ["Unknown", "Weak", "Visible", "Strong"] },
+            { key: "drivers", name: "External Drivers", context: "Are known drivers available, such as policy, price, calendar, program, or macro factors?", labels: ["None", "Few", "Some", "Strong"] },
+            { key: "horizon", name: "Forecast Horizon", context: "Is the required forecast horizon realistic for the available data?", labels: ["Unrealistic", "Hard", "Reasonable", "Strong fit"] },
+            { key: "errorcost", name: "Error Cost", context: "Can planning tolerate forecast uncertainty and confidence intervals?", labels: ["Low tolerance", "Limited", "Manageable", "Clear"] },
+            { key: "planning", name: "Planning Use", context: "Will the forecast directly support staffing, budget, inventory, or operational planning?", labels: ["No", "Possible", "Likely", "Direct"] }
+          ],
+          outputs: [
+            "Define forecast grain, horizon, target, and planning decision.",
+            "Test baseline methods before advanced models such as ARIMA, Prophet, XGBoost, or temporal neural models.",
+            "Deliver forecast values, confidence bands, drivers, and planning scenarios."
+          ]
+        },
+
+        recommendation: {
+          title: "Recommendation / Next Best Action Fit",
+          typeLabel: "Recommendation / Learning-to-Rank",
+          copy: "Use this when the system needs to suggest an item, action, service, product, intervention, route, or next step based on user, case, or context patterns.",
+          model: "Recommender",
+          dimensions: [
+            { key: "interaction", name: "Interaction History", context: "Do we have user-item, case-action, or event-action history?", labels: ["None", "Sparse", "Usable", "Strong"] },
+            { key: "catalog", name: "Action / Item Catalog", context: "Are the possible recommendations clearly defined?", labels: ["Unclear", "Partial", "Defined", "Well structured"] },
+            { key: "context", name: "Context Features", context: "Do we know enough about users, cases, items, timing, or situations?", labels: ["Thin", "Basic", "Good", "Rich"] },
+            { key: "outcomes", name: "Outcome Feedback", context: "Can we observe whether recommendations were accepted, useful, or successful?", labels: ["None", "Weak", "Partial", "Strong"] },
+            { key: "risk", name: "Decision Risk", context: "Can inappropriate recommendations be controlled or reviewed?", labels: ["High", "Needs guardrails", "Manageable", "Controlled"] },
+            { key: "personalization", name: "Personalization Value", context: "Would tailored recommendations outperform static rules or menus?", labels: ["Low", "Some", "Clear", "High"] }
+          ],
+          outputs: [
+            "Define the recommendation catalog, eligibility rules, and success signal.",
+            "Start with rules or content-based ranking before collaborative filtering or learning-to-rank.",
+            "Deliver recommended action, confidence, rationale, guardrails, and feedback capture."
+          ]
+        },
+
+        document: {
+          title: "Document / Text / Image Intelligence Fit",
+          typeLabel: "NLP / Computer Vision / Document AI",
+          copy: "Use this when the work involves extracting fields, classifying content, summarizing documents, validating evidence, comparing records, or converting unstructured content into structured data.",
+          model: "Doc AI",
+          dimensions: [
+            { key: "quality", name: "Input Quality", context: "Are documents, images, text, scans, or audio clear enough for reliable processing?", labels: ["Poor", "Mixed", "Usable", "High"] },
+            { key: "structure", name: "Content Consistency", context: "Do inputs follow consistent layouts, language, formats, or field patterns?", labels: ["Chaotic", "Mixed", "Semi-structured", "Consistent"] },
+            { key: "examples", name: "Validation Examples", context: "Are there samples to test extraction, classification, or summary accuracy?", labels: ["None", "Few", "Usable", "Strong"] },
+            { key: "accuracy", name: "Accuracy Requirement", context: "Can the use case tolerate errors, or does it need human validation?", labels: ["Strict", "High", "Moderate", "Flexible"] },
+            { key: "review", name: "Human Review Path", context: "Can uncertain results be routed to human review?", labels: ["None", "Manual", "Partial", "Clear"] },
+            { key: "integration", name: "Structured Output Use", context: "Will extracted results feed a system, dashboard, workflow, or decision process?", labels: ["No", "Possible", "Likely", "Direct"] }
+          ],
+          outputs: [
+            "Profile content types, quality, layouts, and accuracy needs.",
+            "Use OCR, embeddings, document AI, NLP classifiers, or LLM-assisted extraction depending on risk.",
+            "Deliver structured fields, confidence scores, evidence links, exceptions, and validation workflow."
+          ]
+        },
+
+        optimization: {
+          title: "Decision Optimization Fit",
+          typeLabel: "Optimization / Simulation / Reinforcement Learning",
+          copy: "Use this when the objective is not only to predict, but to choose the best action under constraints such as budget, capacity, policy, staffing, timing, or risk.",
+          model: "Optimization",
+          dimensions: [
+            { key: "objective", name: "Objective Function", context: "Can the business define what should be maximized or minimized?", labels: ["Unclear", "Directional", "Defined", "Measurable"] },
+            { key: "constraints", name: "Constraints", context: "Are operational, financial, policy, capacity, or fairness constraints known?", labels: ["Unknown", "Partial", "Defined", "Strong"] },
+            { key: "actions", name: "Action Space", context: "Are the available decisions or actions clearly defined?", labels: ["Unclear", "Partial", "Defined", "Well structured"] },
+            { key: "feedback", name: "Outcome Feedback", context: "Can we measure whether chosen actions improved results?", labels: ["None", "Weak", "Partial", "Strong"] },
+            { key: "simulation", name: "Simulation Feasibility", context: "Can scenarios be tested safely before real-world deployment?", labels: ["No", "Hard", "Possible", "Strong"] },
+            { key: "governance", name: "Control & Governance", context: "Can automated or optimized decisions be governed and overridden?", labels: ["No path", "Needs design", "Manageable", "Controlled"] }
+          ],
+          outputs: [
+            "Define objective, constraints, action space, and decision boundaries.",
+            "Start with optimization, scenario simulation, or decision rules before considering reinforcement learning.",
+            "Deliver recommended action, constraint trade-offs, scenario comparison, and governance controls."
+          ]
+        }
+      };
+
+      let currentType = "prediction";
+      let values = {};
+
+      function initValues(type) {
+        values = {};
+        configs[type].dimensions.forEach(function (d) {
+          values[d.key] = 2;
+        });
+      }
+
+      function setRangeBackground(input) {
+        const value = Number(input.value);
+        const percent = ((value - 1) / 3) * 100;
+        input.style.background =
+          "linear-gradient(90deg, #111 0%, #c99a2e " + percent + "%, #eadfca " + percent + "%, #eadfca 100%)";
+      }
+
+      function renderDimensions() {
+        const config = configs[currentType];
+        const container = document.getElementById("mfdDimensions");
+
+        container.innerHTML = config.dimensions.map(function (d) {
+          return `
+            <div class="mfd-dimension">
+              <div>
+                <p class="mfd-dim-name">${d.name}</p>
+                <p class="mfd-dim-context">${d.context}</p>
+              </div>
+
+              <div>
+                <input class="mfd-range" type="range" min="1" max="4" value="${values[d.key] || 2}" data-key="${d.key}">
+                <div class="mfd-scale-labels">
+                  <span>${d.labels[0]}</span>
+                  <span>${d.labels[1]}</span>
+                  <span>${d.labels[2]}</span>
+                  <span>${d.labels[3]}</span>
+                </div>
+              </div>
+
+              <div class="mfd-value" id="mfd-value-${d.key}">${values[d.key] || 2}</div>
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll(".mfd-range").forEach(function (input) {
+          setRangeBackground(input);
+
+          input.addEventListener("input", function () {
+            const key = input.getAttribute("data-key");
+            values[key] = Number(input.value);
+            document.getElementById("mfd-value-" + key).textContent = input.value;
+            setRangeBackground(input);
+            update();
+          });
+        });
+      }
+
+      function getWeakestDimension() {
+        const config = configs[currentType];
+        let weakest = config.dimensions[0];
+
+        config.dimensions.forEach(function (d) {
+          if (values[d.key] < values[weakest.key]) {
+            weakest = d;
+          }
+        });
+
+        return weakest.name;
+      }
+
+      function renderOutputs(items) {
+        const list = document.getElementById("mfdOutputList");
+        list.innerHTML = items.map(function (text, index) {
+          return `
+            <div class="mfd-output-row">
+              <div class="mfd-output-num">${index + 1}</div>
+              <div class="mfd-output-text">${text}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function update() {
+        const config = configs[currentType];
+        const keys = config.dimensions.map(function (d) { return d.key; });
+        const total = keys.reduce(function (sum, key) { return sum + Number(values[key] || 0); }, 0);
+        const max = keys.length * 4;
+        const score = Math.round((total / max) * 100);
+        const minScore = Math.min.apply(null, keys.map(function (key) { return values[key]; }));
+        const weakest = getWeakestDimension();
+
+        let title;
+        let text;
+        let path;
+        let nextStep;
+
+        if (score >= 82 && minScore >= 3) {
+          title = "Strong ML Candidate";
+          text = "The selected learning pattern has strong evidence, meaningful value, usable signal, and a realistic path to operational use.";
+          path = "Move into solution design. Define the modeling approach, baseline comparison, evaluation method, explainability requirement, and delivery output.";
+          nextStep = "Design";
+        } else if (score >= 62) {
+          title = "ML Discovery Candidate";
+          text = "There is credible ML potential, but one or more dimensions need stronger definition before a full model build.";
+          path = "Run a focused discovery sprint. Validate data quality, signal, baseline advantage, risk controls, and user workflow before selecting the final model path.";
+          nextStep = "Discovery";
+        } else if (score >= 42) {
+          title = "Foundation First";
+          text = "The use case may be important, but the current evidence is not mature enough for reliable ML delivery.";
+          path = "Strengthen the foundation first. Clarify the problem, improve data structure, create validation samples, standardize definitions, and consider rules or analytics before ML.";
+          nextStep = "Foundation";
+        } else {
+          title = "Better Solved Without ML";
+          text = "Forcing ML here would likely create complexity without decision value. The problem is currently better suited to reporting, rules, workflow redesign, or data quality work.";
+          path = "Start with the simpler operating fix: clearer decision logic, better data capture, dashboards, rules, or process redesign. Reassess ML once evidence conditions improve.";
+          nextStep = "No ML";
+        }
+
+        document.getElementById("mfdClassificationTitle").textContent = title;
+        document.getElementById("mfdClassificationText").textContent = text;
+        document.getElementById("mfdPathCopy").textContent = path;
+        document.getElementById("mfdScoreNumber").textContent = score;
+        document.getElementById("mfdScoreRing").style.background =
+          "conic-gradient(#c99a2e " + (score * 3.6) + "deg, #ede4d3 0deg)";
+
+        document.getElementById("mfdScoreNote").textContent =
+          "For " + config.title.replace(" Fit", "").toLowerCase() +
+          ", readiness is constrained by: " + weakest +
+          ". A credible ML case must beat a simpler baseline and survive workflow, risk, and adoption checks.";
+
+        document.getElementById("mfdModelFamily").textContent = config.model;
+        document.getElementById("mfdWeakest").textContent = weakest.split(" ")[0];
+        document.getElementById("mfdNextStep").textContent = nextStep;
+
+        renderOutputs(config.outputs);
+      }
+
+      function setType(type) {
+        currentType = type;
+        initValues(type);
+
+        document.querySelectorAll("#mfdIntentGrid .mfd-intent").forEach(function (card) {
+          card.classList.remove("active");
+          if (card.getAttribute("data-type") === type) {
+            card.classList.add("active");
+          }
+        });
+
+        const config = configs[type];
+        document.getElementById("mfdEvidenceTitle").textContent = config.title;
+        document.getElementById("mfdEvidenceType").textContent = config.typeLabel;
+        document.getElementById("mfdEvidenceCopy").textContent = config.copy;
+
+        renderDimensions();
+        update();
+      }
+
+      document.querySelectorAll("#mfdIntentGrid .mfd-intent").forEach(function (card) {
+        card.addEventListener("click", function () {
+          setType(card.getAttribute("data-type"));
+        });
+      });
+
+      window.mfdSetExample = function (profile) {
+        const config = configs[currentType];
+
+        config.dimensions.forEach(function (d, index) {
+          if (profile === "strong") {
+            values[d.key] = index === 2 ? 3 : 4;
+          } else {
+            values[d.key] = index < 2 ? 2 : 1;
+          }
+        });
+
+        renderDimensions();
+        update();
+      };
+
+      window.mfdReset = function () {
+        initValues(currentType);
+        renderDimensions();
+        update();
+      };
+
+      initValues(currentType);
+      renderDimensions();
+      update();
+    })();
+  </script>
+</div>
